@@ -1,0 +1,83 @@
+CXX = clang++
+CXX_FLAGS = --std=c++23
+
+SOURCE_DIR = src
+OBJECT_DIR = obj
+TARGET_DIR = target
+
+OBJECTS = $(addprefix $(OBJECT_DIR)/, \
+          scene.obj \
+		  rectangle.obj \
+		  int_linear_animation.obj \
+		  color_rgba_linear_animation.obj \
+		  uint8_t_linear_animation.obj \
+		  main.obj)
+
+# Directories
+
+VALUES_DIR                = $(SOURCE_DIR)/values
+PROPERTY_DIR              = $(SOURCE_DIR)/properties
+INT_PROPERTY_DIR          = $(PROPERTY_DIR)/int
+INT_ANIMATIONS_DIR        = $(INT_PROPERTY_DIR)/animations
+COLOR_RGBA_PROPERTY_DIR   = $(PROPERTY_DIR)/color_rgba
+COLOR_RGBA_ANIMATIONS_DIR = $(COLOR_RGBA_PROPERTY_DIR)/animations
+UINT8_T_PROPERTY_DIR      = $(PROPERTY_DIR)/uint8_t
+UINT8_T_ANIMATIONS_DIR    = $(UINT8_T_PROPERTY_DIR)/animations
+
+# Properties
+
+$(OBJECT_DIR)/int_linear_animation.obj: \
+	$(INT_ANIMATIONS_DIR)/int_linear_animation.cpp \
+	$(INT_ANIMATIONS_DIR)/int_linear_animation.hpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJECT_DIR)/color_rgba_linear_animation.obj: \
+	$(COLOR_RGBA_ANIMATIONS_DIR)/color_rgba_linear_animation.cpp \
+	$(COLOR_RGBA_ANIMATIONS_DIR)/color_rgba_linear_animation.hpp \
+	$(UINT8_T_ANIMATIONS_DIR)/uint8_t_linear_animation.hpp \
+	$(VALUES_DIR)/color_rgba.hpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJECT_DIR)/uint8_t_linear_animation.obj: \
+	$(UINT8_T_ANIMATIONS_DIR)/uint8_t_linear_animation.cpp \
+	$(UINT8_T_ANIMATIONS_DIR)/uint8_t_linear_animation.hpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# Animables
+
+ANIMABLES_DIR = $(SOURCE_DIR)/animables
+
+$(OBJECT_DIR)/scene.obj: \
+	$(ANIMABLES_DIR)/scene.cpp \
+	$(ANIMABLES_DIR)/scene.hpp \
+	$(COLOR_RGBA_PROPERTY_DIR)/color_rgba_property.hpp \
+	$(ANIMABLES_DIR)/rectangle.hpp \
+	$(VALUES_DIR)/color_rgba_constants.hpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJECT_DIR)/rectangle.obj: \
+	$(ANIMABLES_DIR)/rectangle.cpp \
+	$(ANIMABLES_DIR)/rectangle.hpp \
+	$(INT_PROPERTY_DIR)/int_property.hpp \
+	$(COLOR_RGBA_PROPERTY_DIR)/color_rgba_property.hpp \
+	$(VALUES_DIR)/color_rgba_constants.hpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# Main
+
+$(OBJECT_DIR)/main.obj: \
+	$(SOURCE_DIR)/main.cpp \
+	$(ANIMABLES_DIR)/scene.hpp \
+	$(COLOR_RGBA_ANIMATIONS_DIR)/color_rgba_linear_animation.hpp \
+	$(VALUES_DIR)/color_rgba.hpp \
+	$(VALUES_DIR)/color_rgba_constants.hpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# Compile
+
+objects: $(OBJECTS)
+
+# Link
+
+$(TARGET_DIR)/main: $(OBJECTS)
+	$(CXX) $(CXXFLAGS) $^ -o $@
