@@ -1,5 +1,6 @@
 #include "animables/scene.hpp"
-#include "properties/color_rgba/animations/color_rgba_linear_animation.hpp"
+#include "properties/color_hsva/animations/color_hsva_linear_animation.hpp"
+#include "properties/color_rgba/animations/color_rgba_from_hsva_animation.hpp"
 #include "properties/int/animations/int_linear_animation.hpp"
 #include "properties/int/animations/int_sequential_animation.hpp"
 #include "values/color_rgba.hpp"
@@ -15,7 +16,7 @@ std::ostream& operator<<(std::ostream& out, const color_rgba& color) {
 int main() {
     const std::size_t scene_width  = 600;
     const std::size_t scene_height = 400;
-    const std::size_t frames       = 60;
+    const std::size_t frames       = 120;
     scene my_scene(
         scene_width,
         scene_height,
@@ -47,10 +48,12 @@ int main() {
             })),
             scene_height / 2 - 50,
             scene_height / 2 + 50,
-            std::make_shared<color_rgba_linear_animation>(
-                color_rgba_constants::tsoding,
-                color_rgba_constants::white,
-                2 * frames
+            std::make_shared<color_rgba_from_hsva_animation>(
+                std::make_shared<color_hsva_linear_animation>(
+                    color_hsva{0.0, 1.0, 1.0},
+                    color_hsva{720.0, 1.0, 1.0},
+                    2 * frames
+                )
             )
         )
     );
