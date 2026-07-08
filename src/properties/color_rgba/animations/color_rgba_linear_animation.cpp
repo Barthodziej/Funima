@@ -14,3 +14,7 @@ color_rgba color_rgba_linear_animation::get_frame(std::size_t frame) const {
     const uint8_t alpha_frame = alpha_animation.get_frame(frame);
     return {red_frame, green_frame, blue_frame, alpha_frame};
 }
+
+std::size_t color_rgba_linear_animation::get_frames_count() const {
+    return red_animation.get_frames_count();
+}

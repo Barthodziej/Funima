@@ -2,11 +2,11 @@
 #include "../values/color_rgba_constants.hpp"
 
 rectangle::rectangle(
-    int_property        left,
-    int_property        right,
-    int_property        top,
-    int_property        bottom,
-    color_rgba_property fill_color
+    property<int>        left,
+    property<int>        right,
+    property<int>        top,
+    property<int>        bottom,
+    property<color_rgba> fill_color
 )   : left(left)
     , right(right)
     , top(top)

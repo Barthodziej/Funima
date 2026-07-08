@@ -1,5 +1,5 @@
 CXX = clang++
-CXX_FLAGS = --std=c++23
+CXXFLAGS = -std=c++23
 
 SOURCE_DIR = src
 OBJECT_DIR = obj
@@ -9,6 +9,7 @@ OBJECTS = $(addprefix $(OBJECT_DIR)/, \
           scene.obj \
 		  rectangle.obj \
 		  int_linear_animation.obj \
+		  int_sequential_animation.obj \
 		  color_rgba_linear_animation.obj \
 		  uint8_t_linear_animation.obj \
 		  main.obj)
@@ -31,6 +32,11 @@ $(OBJECT_DIR)/int_linear_animation.obj: \
 	$(INT_ANIMATIONS_DIR)/int_linear_animation.hpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJECT_DIR)/int_sequential_animation.obj: \
+	$(INT_ANIMATIONS_DIR)/int_sequential_animation.cpp \
+	$(INT_ANIMATIONS_DIR)/int_sequential_animation.hpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 $(OBJECT_DIR)/color_rgba_linear_animation.obj: \
 	$(COLOR_RGBA_ANIMATIONS_DIR)/color_rgba_linear_animation.cpp \
 	$(COLOR_RGBA_ANIMATIONS_DIR)/color_rgba_linear_animation.hpp \
@@ -50,7 +56,7 @@ ANIMABLES_DIR = $(SOURCE_DIR)/animables
 $(OBJECT_DIR)/scene.obj: \
 	$(ANIMABLES_DIR)/scene.cpp \
 	$(ANIMABLES_DIR)/scene.hpp \
-	$(COLOR_RGBA_PROPERTY_DIR)/color_rgba_property.hpp \
+	$(PROPERTY_DIR)/property.hpp \
 	$(ANIMABLES_DIR)/rectangle.hpp \
 	$(VALUES_DIR)/color_rgba_constants.hpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
@@ -58,8 +64,7 @@ $(OBJECT_DIR)/scene.obj: \
 $(OBJECT_DIR)/rectangle.obj: \
 	$(ANIMABLES_DIR)/rectangle.cpp \
 	$(ANIMABLES_DIR)/rectangle.hpp \
-	$(INT_PROPERTY_DIR)/int_property.hpp \
-	$(COLOR_RGBA_PROPERTY_DIR)/color_rgba_property.hpp \
+	$(PROPERTY_DIR)/property.hpp \
 	$(VALUES_DIR)/color_rgba_constants.hpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 

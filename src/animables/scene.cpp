@@ -1,7 +1,7 @@
 #include "scene.hpp"
 #include "../values/color_rgba_constants.hpp"
 
-scene::scene(std::size_t width, std::size_t height, color_rgba_property background_color, rectangle animation)
+scene::scene(std::size_t width, std::size_t height, property<color_rgba> background_color, rectangle animation)
     : width(width)
     , height(height)
     , background_color(background_color)
