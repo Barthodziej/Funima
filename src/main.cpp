@@ -50,8 +50,8 @@ int main() {
             scene_height / 2 + 50,
             std::make_shared<color_rgba_from_hsva_animation>(
                 std::make_shared<color_hsva_linear_animation>(
-                    color_hsva{0.0, 1.0, 1.0},
-                    color_hsva{720.0, 1.0, 1.0},
+                    color_hsva{0.0, 1.0, 1.0, 0},
+                    color_hsva{720.0, 1.0, 1.0, 0},
                     2 * frames
                 )
             )
